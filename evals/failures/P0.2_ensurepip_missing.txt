@@ -1,0 +1,23 @@
+Step: P0.2
+Date: 2026-12-23
+Command: python3 -m venv venv-core
+Exit Code: 1
+Error:
+The virtual environment was not created successfully because ensurepip is not
+available. On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.12-venv
+
+Single Root Cause:
+Ubuntu package `python3.12-venv` is not installed (`dpkg -l` status: `un`).
+No alternative env manager (`uv`, `virtualenv`, `conda`, `mamba`, `poetry`) is installed.
+
+Baseline Recorded:
+- Tag created: gate/P0.1-pass
+- Branch: step/P0.2
+- System pip freeze count before P0.2: 96
+- Partial venv-core/ removed cleanly.
+
+Minimal Fix (run in your terminal):
+sudo apt update && sudo apt install -y python3.12-venv
