@@ -1,0 +1,77 @@
+{
+  "step_id": "P0.2",
+  "timestamp_local": "2026-12-23T12:51:45.726698",
+  "title": "Create isolated venv-core and pin lightweight base dependencies",
+  "verdict": "PASS",
+  "git_branch": "step/P0.2",
+  "prior_blocker_resolved": "python3.12-venv installed by user; initial failure preserved at evals/failures/P0.2_ensurepip_missing.txt",
+  "venv": {
+    "prefix": "/home/shan/proj/proj1/venv-core",
+    "size": "105M\tvenv-core",
+    "package_count": 34,
+    "gitignored": true,
+    "lockfile": "requirements-core.txt"
+  },
+  "system_python_check": {
+    "pip_freeze_count_before": 96,
+    "pip_freeze_count_after": 96,
+    "untouched": true
+  },
+  "cli_checks": {
+    "pytest": {
+      "cmd": "venv-core/bin/python -m pytest --version",
+      "exit_code": 0,
+      "stdout": "pytest 9.2.0",
+      "stderr": ""
+    },
+    "ruff": {
+      "cmd": "venv-core/bin/ruff --version",
+      "exit_code": 0,
+      "stdout": "ruff 0.17.8",
+      "stderr": ""
+    }
+  },
+  "import_checks": {
+    "pytest": {
+      "ok": true,
+      "version": "9.2.0",
+      "stderr": ""
+    },
+    "pydantic": {
+      "ok": true,
+      "version": "2.14.4",
+      "stderr": ""
+    },
+    "yaml": {
+      "ok": true,
+      "version": "6.0.5",
+      "stderr": ""
+    },
+    "psutil": {
+      "ok": true,
+      "version": "7.2.2",
+      "stderr": ""
+    },
+    "fastapi": {
+      "ok": true,
+      "version": "0.168.4",
+      "stderr": ""
+    },
+    "uvicorn": {
+      "ok": true,
+      "version": "0.58.0",
+      "stderr": ""
+    },
+    "httpx": {
+      "ok": true,
+      "version": "0.29.0",
+      "stderr": ""
+    },
+    "huggingface_hub": {
+      "ok": true,
+      "version": "2.8.0",
+      "stderr": ""
+    }
+  },
+  "gpu_snapshot": "NVIDIA GeForce RTX 2050, 580.196.07, 627 MiB, 3145 MiB, 4096 MiB, 55, 13 %"
+}
