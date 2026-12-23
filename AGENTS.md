@@ -21,7 +21,7 @@
 2. **Never invent unmeasured claims.** Record real exit codes, `nvidia-smi` VRAM peak/idle, RAM, disk delta, `tok/s`, and test outputs.
 3. **100% offline inference.** Zero cloud LLM API calls or silent online fallbacks. Gateway binds strictly to `127.0.0.1`.
 4. **Strict environment isolation.** Never mix heavy ML stacks in one venv; use separate `venv-core/`, `venv-airllm/`, `venv-vllm/`, `venv-sglang/`, and `venv-train/`. Never install global pip packages.
-5. **No silent breakage.** Create a short branch (`step/PX.Y`) before edits once `main` is established. Only tag `gate/PX.Y-pass` after the user approves the measured gate evidence.
+5. **No silent breakage & clear commits.** Create a short branch (`step/PX.Y`) before edits once `main` is established. Make atomic commits per considerable change with a **short descriptive title** (e.g., `feat(common): add offline loopback guard`) and a **detailed body** explaining what changed, why, and measured evidence. Only tag `gate/PX.Y-pass` after the user approves the measured gate evidence.
 6. **Stop-on-red.** If any gate fails, stop immediately, preserve logs in `evals/failures/`, revert cleanly if anything broke, find the single root cause, and propose the minimal fix.
 7. **Leave the GPU clean.** Never leave background servers holding RTX 2050 VRAM without explicitly telling the user.
 8. **Never commit weights or secrets.** Keep `models/*` (except `models/manifest.json`), `venv*/`, `*.gguf`, `*.safetensors`, and local DBs strictly gitignored.
