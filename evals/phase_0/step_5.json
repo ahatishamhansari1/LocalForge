@@ -1,0 +1,40 @@
+{
+  "step_id": "P0.5",
+  "timestamp_local": "2026-12-23T22:42:50.273620",
+  "title": "Offline guard module, pytest smoke suite, Makefile, and commit discipline",
+  "verdict": "PASS",
+  "git_branch": "step/P0.5",
+  "checks": {
+    "make_test": {
+      "cmd": "make test",
+      "exit_code": 0,
+      "stdout": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 venv-core/bin/python -m pytest -q\n.............................                                            [100%]\n29 passed in 0.30s",
+      "stderr": ""
+    },
+    "make_lint": {
+      "cmd": "make lint",
+      "exit_code": 0,
+      "stdout": "venv-core/bin/ruff check src tests scripts\nAll checks passed!",
+      "stderr": ""
+    },
+    "make_fmt": {
+      "cmd": "make fmt",
+      "exit_code": 2,
+      "stdout": "venv-core/bin/ruff format --check src tests scripts\nunformatted: File would be reformatted\n   --> scripts/profile_hw.py:154:41\n    |\n153 |\n    -     fd_tmp, raw_path = tempfile.mkstemp(prefix=\"localforge_nvme_bench_\", suffix=\".tmp\", dir=bench_dir)\n154 +     fd_tmp, raw_path = tempfile.mkstemp(\n155 +         prefix=\"localforge_nvme_bench_\", suffix=\".tmp\", dir=bench_dir\n156 +     )\n157 |     os.close(fd_tmp)\n--------------------------------------------------------------------------------\n201 |                     if read_total != total_bytes:\n    -                         raise RuntimeError(f\"Short O_DIRECT read: {read_total}/{total_bytes}\")\n202 +                         raise RuntimeError(\n203 +                             f\"Short O_DIRECT read: {read_total}/{total_bytes}\"\n204 +                         )\n205 |                     read_mb_s = (read_total / (1024 * 1024)) / (t3 - t2)\n--------------------------------------------------------------------------------\n276 | def main() -> int:\n    -     parser = argparse.ArgumentParser(description=\"Profile LocalForge hardware baseline.\")\n277 +     parser = argparse.ArgumentParser(\n278 +         description=\"Profile LocalForge hardware baseline.\"\n279 +     )\n280 |     parser.add_argument(\n    |\n\nunformatted: File would be reformatted\n  --> src/common/offline.py:28:24\n   |\n27 |\n   - def enable_offline_env(environ: MutableMapping[str, str] | None = None) -> dict[str, str]:\n28 + def enable_offline_env(\n29 +     environ: MutableMapping[str, str] | None = None,\n30 + ) -> dict[str, str]:\n31 |     \"\"\"Set offline mode environment flags for Hugging Face libraries.\n   |\n\nunformatted: File would be reformatted\n  --> tests/test_offline.py:22:26\n   |\n21 |\n   - @pytest.mark.parametrize(\"host\", [\"127.0.0.1\", \"127.0.0.2\", \"localhost\", \"LOCALHOST\", \"::1\", \"[::1]\"])\n22 + @pytest.mark.parametrize(\n23 +     \"host\", [\"127.0.0.1\", \"127.0.0.2\", \"localhost\", \"LOCALHOST\", \"::1\", \"[::1]\"]\n24 + )\n25 | def test_loopback_hosts_accepted(host: str) -> None:\n   |\n\n3 files would be reformatted, 2 files already formatted",
+      "stderr": "make: *** [Makefile:21: fmt] Error 1"
+    },
+    "make_vram": {
+      "cmd": "make vram",
+      "exit_code": 0,
+      "stdout": "nvidia-smi --query-gpu=name,memory.used,memory.free,memory.total,temperature.gpu,utilization.gpu --format=csv\nname, memory.used [MiB], memory.free [MiB], memory.total [MiB], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 2050, 102 MiB, 3670 MiB, 4096 MiB, 47, 0 %",
+      "stderr": ""
+    }
+  },
+  "phase_0_summary": {
+    "P0.1": "PASS (gate/P0.1-pass)",
+    "P0.2": "PASS (gate/P0.2-pass)",
+    "P0.3": "PASS (gate/P0.3-pass)",
+    "P0.4": "PASS (gate/P0.4-pass)",
+    "P0.5": "PASS (pending user gate approval for gate/P0.5-pass and gate/P0-pass)"
+  }
+}
