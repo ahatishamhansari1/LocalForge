@@ -1,0 +1,59 @@
+# === LocalForge Strict .gitignore ===
+# Goal: never commit weights, shards, venvs, vector DBs, secrets, or IDE build trees.
+
+# Isolated Python virtual environments
+venv*/
+.venv*/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Model weights, shards, and adapters (immutable binary artifacts)
+# NOTE: use models/* (not models/) so the tracked manifest.json negation works!
+models/*
+!models/manifest.json
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# Local indexes, caches, and runtime state
+.localforge/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.faiss
+*.lance/
+hf_cache/
+.cache/
+
+# Compiled inference tools & VS Code fork build artifacts
+tools/llama.cpp/
+ide/vscode-fork/
+node_modules/
+dist/
+out/
+build/
+
+# Secrets & local environment overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary / OS / editor noise
+*.tmp
+*.log
+.DS_Store
+*~
+*.swp
