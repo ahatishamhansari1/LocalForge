@@ -1,0 +1,25 @@
+{
+  "step_id": "P0.3",
+  "timestamp_local": "2026-12-23T22:14:43.723679",
+  "title": "CUDA Toolkit 12.0, cmake, ninja, and g++-12 verification for sm_86",
+  "verdict": "PASS",
+  "git_branch": "step/P0.3",
+  "tools": {
+    "nvcc": "Cuda compilation tools, release 12.0, V12.0.140",
+    "cmake": "cmake version 3.28.3",
+    "ninja": "1.11.1",
+    "gpp_12": "g++-12 (Ubuntu 12.4.0-2ubuntu1~24.04.2) 12.4.0",
+    "gpp_default": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+  },
+  "sm86_compile_smoke_test": {
+    "cmd": "nvcc -ccbin g++-12 -arch=sm_86 sm86_check.cu -o sm86_check",
+    "exit_code": 0,
+    "stderr": "",
+    "temp_artifacts_cleaned": true
+  },
+  "gpu_snapshot": "NVIDIA GeForce RTX 2050, 580.196.07, 102 MiB, 3670 MiB, 4096 MiB, 44, 0 %",
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  468G   58G  386G  14% /home/shan/proj/proj1",
+  "note_for_p1_1": "Pass -DCMAKE_CUDA_HOST_COMPILER=g++-12 -DCMAKE_CUDA_ARCHITECTURES=86 when configuring llama.cpp.",
+  "driver_untouched": true,
+  "torch_installed": false
+}

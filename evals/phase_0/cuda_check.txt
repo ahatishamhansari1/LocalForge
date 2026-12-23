@@ -1,0 +1,46 @@
+=== P0.3 CUDA Toolkit & Compiler Verification ===
+Date: 2026-12-23T22:14:43.722274
+Verdict: PASS
+
+--- nvcc --version ---
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2023 NVIDIA Corporation
+Built on Fri_Jan__6_16:45:21_PST_2023
+Cuda compilation tools, release 12.0, V12.0.140
+Build cuda_12.0.r12.0/compiler.32267302_0
+
+--- cmake / ninja / compilers ---
+cmake version 3.28.3
+ninja 1.11.1
+g++-12 (Ubuntu 12.4.0-2ubuntu1~24.04.2) 12.4.0
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+
+--- sm_86 compile smoke test (nvcc -ccbin g++-12 -arch=sm_86) ---
+exit_code: 0
+OK (no warnings/errors)
+
+--- nvidia-smi ---
+Wed Dec 23 22:14:35 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 2050        Off |   00000000:02:00.0 Off |                  N/A |
+| N/A   44C    P8              3W /   30W |     102MiB /   4096MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+--- df -h . ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  468G   58G  386G  14% /home/shan/proj/proj1
