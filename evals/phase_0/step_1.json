@@ -1,0 +1,103 @@
+{
+  "step_id": "P0.1",
+  "timestamp_local": "2026-12-23T11:50:02.454287",
+  "title": "Workspace scaffold, strict .gitignore, AGENTS.md, and Git init",
+  "verdict": "FAIL",
+  "git": {
+    "branch": "main",
+    "scaffold_commit": "2e58873",
+    "clean_status_before_evidence": true,
+    "note": "Repo-local git user set to shan <shan@localhost>; global config untouched."
+  },
+  "ignore_checks": {
+    "must_ignore_all_passed": true,
+    "must_ignore": {
+      "models/x.gguf": {
+        "ignored": true,
+        "rule": ".gitignore:19:*.gguf\tmodels/x.gguf"
+      },
+      "models/gguf/test.gguf": {
+        "ignored": true,
+        "rule": ".gitignore:17:models/*\tmodels/gguf/test.gguf"
+      },
+      "models/hf/model.safetensors": {
+        "ignored": true,
+        "rule": ".gitignore:17:models/*\tmodels/hf/model.safetensors"
+      },
+      "models/shards/layer0.safetensors": {
+        "ignored": true,
+        "rule": ".gitignore:17:models/*\tmodels/shards/layer0.safetensors"
+      },
+      "models/loras/diff.gguf": {
+        "ignored": true,
+        "rule": ".gitignore:17:models/*\tmodels/loras/diff.gguf"
+      },
+      "venv-core/": {
+        "ignored": true,
+        "rule": ".gitignore:5:venv*/\tvenv-core/"
+      },
+      "venv-airllm/": {
+        "ignored": true,
+        "rule": ".gitignore:5:venv*/\tvenv-airllm/"
+      },
+      ".localforge/index.db": {
+        "ignored": true,
+        "rule": ".gitignore:28:.localforge/\t.localforge/index.db"
+      },
+      "tools/llama.cpp/build/bin/llama-cli": {
+        "ignored": true,
+        "rule": ".gitignore:40:tools/llama.cpp/\ttools/llama.cpp/build/bin/llama-cli"
+      },
+      "ide/vscode-fork/package.json": {
+        "ignored": true,
+        "rule": ".gitignore:41:ide/vscode-fork/\tide/vscode-fork/package.json"
+      },
+      ".env": {
+        "ignored": true,
+        "rule": ".gitignore:48:.env\t.env"
+      },
+      "test.gguf": {
+        "ignored": true,
+        "rule": ".gitignore:19:*.gguf\ttest.gguf"
+      }
+    },
+    "must_track_all_passed": false,
+    "must_track": {
+      "models/manifest.json": {
+        "tracked_allowed": false,
+        "rule": ".gitignore:18:!models/manifest.json\tmodels/manifest.json"
+      },
+      "AGENTS.md": {
+        "tracked_allowed": true,
+        "rule": ""
+      },
+      "README.md": {
+        "tracked_allowed": true,
+        "rule": ""
+      },
+      "LocalForge_Master_Plan.pdf": {
+        "tracked_allowed": true,
+        "rule": ""
+      },
+      "PROMPTS.md": {
+        "tracked_allowed": true,
+        "rule": ""
+      },
+      "config/.gitkeep": {
+        "tracked_allowed": true,
+        "rule": ""
+      }
+    }
+  },
+  "hardware_snapshot": {
+    "gpu_csv": "NVIDIA GeForce RTX 2050, 580.196.07, 600 MiB, 3172 MiB, 4096 MiB, 53, 9 %",
+    "memory": "total        used        free      shared  buff/cache   available\nMem:            15Gi       7.1Gi       3.0Gi       434Mi       6.0Gi       8.3Gi\nSwap:          4.0Gi       4.2Mi       4.0Gi",
+    "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  468G   54G  391G  12% /home/shan/proj/proj1"
+  },
+  "tooling_notes": {
+    "gcc_gpp_make": "present (/usr/bin)",
+    "cmake": "MISSING (needed in P0.3 / P1.1 for llama.cpp build)",
+    "nvcc": "MISSING (needed in P0.3 / P1.1 for CUDA source build)",
+    "python3_venv": "present"
+  }
+}
