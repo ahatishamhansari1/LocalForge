@@ -1,0 +1,50 @@
+{
+  "step_id": "P1.3",
+  "timestamp_local": "2026-12-24T11:44:43.395603",
+  "title": "CPU (-ngl 0) vs full RTX 2050 GPU (-ngl 99) offload benchmark",
+  "verdict": "PASS",
+  "git_branch": "step/P1.3",
+  "model": "models/gguf/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+  "prompt": "Write a clean Python function binary_search(nums, target) with type hints and a short docstring.",
+  "common_flags": "-c 2048 -fa on -ctk q8_0 -ctv q8_0 --temp 0 --seed 42 -n 128 -st --simple-io",
+  "cpu_only": {
+    "label": "cpu_only",
+    "ngl": 0,
+    "exit_code": 0,
+    "wall_seconds": 6.602,
+    "prompt_eval_tps": 228.5,
+    "eval_tps": 28.4,
+    "idle_before_mib": 623,
+    "peak_vram_mib": 739,
+    "vram_delta_mib": 116,
+    "idle_after_mib": 623,
+    "released_cleanly": true,
+    "max_gpu_util_pct": 0,
+    "peak_temp_c": 55,
+    "output_preview": "Loading model... \n\n\u2584\u2584 \u2584\u2584\n\u2588\u2588 \u2588\u2588\n\u2588\u2588 \u2588\u2588  \u2580\u2580\u2588\u2584 \u2588\u2588\u2588\u2584\u2588\u2588\u2588\u2584  \u2580\u2580\u2588\u2584    \u2584\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2584 \u2588\u2588\u2588\u2588\u2584\n\u2588\u2588 \u2588\u2588 \u2584\u2588\u2580\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588 \u2584\u2588\u2580\u2588\u2588    \u2588\u2588    \u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\n\u2588\u2588 \u2588\u2588 \u2580\u2588\u2584\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588 \u2580\u2588\u2584\u2588\u2588 \u2588\u2588 \u2580\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2580 \u2588\u2588\u2588\u2588\u2580\n                                    \u2588\u2588    \u2588\u2588\n                                    \u2580\u2580    \u2580\u2580\n\nbuild      : b1-d5805a3\nmodel      : models/gguf/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf\nftype      : Q4_K - Medium\nmodalities : text\n\navailable commands:\n  /exit or Ctrl+C     stop or exit\n  /regen              regenerate the last response\n  /clear              clear the chat history\n  /read <file>        add a text file\n  /glob <p",
+    "timings_line": "[ Prompt: 228.5 t/s | Generation: 28.4 t/s ]"
+  },
+  "gpu_offload": {
+    "label": "rtx2050_full_gpu",
+    "ngl": 99,
+    "exit_code": 0,
+    "wall_seconds": 2.396,
+    "prompt_eval_tps": 1303.8,
+    "eval_tps": 151.3,
+    "idle_before_mib": 623,
+    "peak_vram_mib": 1135,
+    "vram_delta_mib": 512,
+    "idle_after_mib": 623,
+    "released_cleanly": true,
+    "max_gpu_util_pct": 85,
+    "peak_temp_c": 59,
+    "output_preview": "Loading model... \n\n\u2584\u2584 \u2584\u2584\n\u2588\u2588 \u2588\u2588\n\u2588\u2588 \u2588\u2588  \u2580\u2580\u2588\u2584 \u2588\u2588\u2588\u2584\u2588\u2588\u2588\u2584  \u2580\u2580\u2588\u2584    \u2584\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2584 \u2588\u2588\u2588\u2588\u2584\n\u2588\u2588 \u2588\u2588 \u2584\u2588\u2580\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588 \u2584\u2588\u2580\u2588\u2588    \u2588\u2588    \u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588\n\u2588\u2588 \u2588\u2588 \u2580\u2588\u2584\u2588\u2588 \u2588\u2588 \u2588\u2588 \u2588\u2588 \u2580\u2588\u2584\u2588\u2588 \u2588\u2588 \u2580\u2588\u2588\u2588\u2588 \u2588\u2588\u2588\u2588\u2580 \u2588\u2588\u2588\u2588\u2580\n                                    \u2588\u2588    \u2588\u2588\n                                    \u2580\u2580    \u2580\u2580\n\nbuild      : b1-d5805a3\nmodel      : models/gguf/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf\nftype      : Q4_K - Medium\nmodalities : text\n\navailable commands:\n  /exit or Ctrl+C     stop or exit\n  /regen              regenerate the last response\n  /clear              clear the chat history\n  /read <file>        add a text file\n  /glob <p",
+    "timings_line": "[ Prompt: 1303.8 t/s | Generation: 151.3 t/s ]"
+  },
+  "comparison": {
+    "gen_speedup_gpu_vs_cpu": 5.33,
+    "prompt_speedup_gpu_vs_cpu": 5.71,
+    "gate_min_speedup": 3.0,
+    "speedup_gate_passed": true
+  }
+}
