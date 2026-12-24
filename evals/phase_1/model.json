@@ -1,0 +1,33 @@
+{
+  "step_id": "P1.2",
+  "timestamp_local": "2026-12-24T11:36:28.188047",
+  "title": "Download first tiny open-weight GGUF model with SHA-256 verification",
+  "verdict": "PASS",
+  "git_branch": "step/P1.2",
+  "model": {
+    "alias": "qwen2.5-coder-0.5b-q4_k_m",
+    "repo_id": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+    "repo_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+    "revision_sha": "ebb2015119c907b064c512bf053e945850b5875f",
+    "filename": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+    "local_path": "models/gguf/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+    "quant": "Q4_K_M",
+    "license": "apache-2.0",
+    "bytes": 491400064,
+    "gib": 0.458,
+    "gguf_magic": "GGUF",
+    "expected_sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "actual_sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32"
+  },
+  "checks": {
+    "sha256_match": true,
+    "size_match": true,
+    "gguf_magic_ok": true,
+    "under_0_6_gib": true,
+    "gitignored": true
+  },
+  "footprint": {
+    "du": "469M\tmodels/gguf",
+    "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  468G   63G  382G  15% /home/shan/proj/proj1"
+  }
+}
