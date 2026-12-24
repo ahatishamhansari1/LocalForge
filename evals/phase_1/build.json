@@ -1,0 +1,62 @@
+{
+  "step_id": "P1.1",
+  "timestamp_local": "2026-12-24T10:42:32.267578",
+  "title": "Clone llama.cpp at pinned SHA and build CUDA sm_86 binaries",
+  "verdict": "PASS",
+  "git_branch": "step/P1.1",
+  "llama_cpp": {
+    "repo": "https://github.com/ggml-org/llama.cpp.git",
+    "pinned_sha": "d5805a310531ead22814f7be4c148252bb0bcb4b",
+    "commit_info": "2026-12-23 20:21:34 -0800 opencl : fix remaining warm program cache misses (#35699)",
+    "cmake_flags": [
+      "-G Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_C_COMPILER=/usr/bin/gcc-12",
+      "-DCMAKE_CXX_COMPILER=/usr/bin/g++-12",
+      "-DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-12",
+      "-DGGML_CUDA=ON",
+      "-DCMAKE_CUDA_ARCHITECTURES=86",
+      "-DGGML_CUDA_FA=ON",
+      "-DGGML_CUDA_NCCL=OFF",
+      "-DLLAMA_BUILD_TESTS=OFF",
+      "-DLLAMA_BUILD_EXAMPLES=OFF",
+      "-DLLAMA_BUILD_SERVER=ON",
+      "-DLLAMA_OPENSSL=OFF"
+    ],
+    "flash_attention_kv_types": "f16-f16;q4_0-q4_0;q8_0-q8_0;bf16-bf16;f8_e4m3-f8_e4m3"
+  },
+  "verification": {
+    "llama_cli_list_devices": {
+      "cmd": "./tools/llama.cpp/build/bin/llama-cli --list-devices",
+      "exit_code": 0,
+      "stdout": "Available devices:\n  CUDA0: NVIDIA GeForce RTX 2050 (3770 MiB, 3118 MiB free)",
+      "stderr": ""
+    },
+    "llama_server_list_devices": {
+      "cmd": "./tools/llama.cpp/build/bin/llama-server --list-devices",
+      "exit_code": 0,
+      "stdout": "Available devices:\n  CUDA0: NVIDIA GeForce RTX 2050 (3770 MiB, 3118 MiB free)",
+      "stderr": ""
+    },
+    "llama_cli_version": {
+      "cmd": "./tools/llama.cpp/build/bin/llama-cli --version",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "version: 1.2.0-dev (build 1, commit d5805a3)\nbuilt with GNU 12.4.0 for Linux x86_64"
+    },
+    "llama_server_version": {
+      "cmd": "./tools/llama.cpp/build/bin/llama-server --version",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "version: 1.2.0-dev (build 1, commit d5805a3)\nbuilt with GNU 12.4.0 for Linux x86_64"
+    },
+    "cli_detected_rtx2050_cuda0": true,
+    "server_detected_rtx2050_cuda0": true,
+    "ldd_cuda": "libggml-cuda.so.1 => /home/shan/proj/proj1/tools/llama.cpp/build/bin/libggml-cuda.so.1 (0x00007b3872200000)\n\tlibcudart.so.12 => /lib/x86_64-linux-gnu/libcudart.so.12 (0x00007b3871e00000)\n\tlibcublas.so.12 => /lib/x86_64-linux-gnu/libcublas.so.12 (0x00007b386b400000)\n\tlibcublasLt.so.12 => /lib/x86_64-linux-gnu/libcublasLt.so.12 (0x00007b384a400000)\n\tlibcuda.so.1 => /lib/x86_64-linux-gnu/libcuda.so.1 (0x00007b3844600000)"
+  },
+  "footprint": {
+    "du": "862M\ttools/llama.cpp",
+    "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  468G   60G  385G  14% /home/shan/proj/proj1"
+  },
+  "gpu_snapshot_after_check": "NVIDIA GeForce RTX 2050, 580.196.07, 577 MiB, 3194 MiB, 4096 MiB, 58, 0 %"
+}
