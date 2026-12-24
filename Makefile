@@ -12,7 +12,7 @@ help:
 	@echo "  make profile  - Re-run hardware baseline profiler -> evals/phase_0/baseline.json"
 
 test:
-	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PYTHON) -m pytest -q
+	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PYTHON) -m pytest tests -q
 
 lint:
 	$(RUFF) check src tests scripts
