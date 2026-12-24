@@ -10,6 +10,7 @@ A 100% offline, local-first, agentic AI IDE designed for an **NVIDIA RTX 2050 (4
 - [AGENTS.md](./AGENTS.md) — Persistent project rules and hardware baseline for all successive sessions
 
 ## Status
-- **Current step:** `P1.1` — `llama.cpp` CUDA `sm_86` build verified (`CUDA0: NVIDIA GeForce RTX 2050`, pending gate approval)
-- **Completed gates:** `gate/P0-pass` (`P0.1`–`P0.5`)
+- **Current step:** `P1.5` — Golden coding determinism tests & `reports/phase_1_report.pdf` complete (Phase 1 pending final gate approval)
+- **Completed gates:** `gate/P0-pass` (`P0.1`–`P0.5`), `gate/P1.1-pass`–`gate/P1.4-pass`
+- **Reports:** [reports/phase_1_report.pdf](./reports/phase_1_report.pdf)
 - **Rename status:** Currently in `proj1/`; final folder name (`localforge`, `forge2050`, `pocket-ide`, `offgrid-ide`, or custom) pending user confirmation.
