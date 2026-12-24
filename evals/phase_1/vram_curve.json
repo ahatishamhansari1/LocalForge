@@ -1,0 +1,207 @@
+{
+  "step_id": "P1.4",
+  "timestamp_local": "2026-12-24T12:03:34.199196",
+  "title": "Context length (512/2048/4096) & KV cache (f16 vs q8_0) VRAM sweep",
+  "verdict": "PASS",
+  "git_branch": "step/P1.4",
+  "model": "models/gguf/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+  "runs": [
+    {
+      "ctx": 512,
+      "kv_type": "f16",
+      "exit_code": 0,
+      "wall_seconds": 2.57,
+      "prompt_eval_tps": 1016.5,
+      "eval_tps": 124.5,
+      "idle_before_mib": 632,
+      "peak_vram_mib": 1147,
+      "vram_delta_mib": 515,
+      "idle_after_mib": 652,
+      "released_cleanly": true,
+      "peak_temp_c": 59,
+      "coherent_output": true
+    },
+    {
+      "ctx": 512,
+      "kv_type": "q8_0",
+      "exit_code": 0,
+      "wall_seconds": 2.684,
+      "prompt_eval_tps": 1203.6,
+      "eval_tps": 133.8,
+      "idle_before_mib": 632,
+      "peak_vram_mib": 1151,
+      "vram_delta_mib": 519,
+      "idle_after_mib": 632,
+      "released_cleanly": true,
+      "peak_temp_c": 59,
+      "coherent_output": true
+    },
+    {
+      "ctx": 2048,
+      "kv_type": "f16",
+      "exit_code": 0,
+      "wall_seconds": 2.478,
+      "prompt_eval_tps": 987.3,
+      "eval_tps": 136.5,
+      "idle_before_mib": 632,
+      "peak_vram_mib": 1167,
+      "vram_delta_mib": 535,
+      "idle_after_mib": 632,
+      "released_cleanly": true,
+      "peak_temp_c": 60,
+      "coherent_output": true
+    },
+    {
+      "ctx": 2048,
+      "kv_type": "q8_0",
+      "exit_code": 0,
+      "wall_seconds": 2.719,
+      "prompt_eval_tps": 1206.5,
+      "eval_tps": 133.2,
+      "idle_before_mib": 632,
+      "peak_vram_mib": 1163,
+      "vram_delta_mib": 531,
+      "idle_after_mib": 632,
+      "released_cleanly": true,
+      "peak_temp_c": 60,
+      "coherent_output": true
+    },
+    {
+      "ctx": 4096,
+      "kv_type": "f16",
+      "exit_code": 0,
+      "wall_seconds": 2.509,
+      "prompt_eval_tps": 1236.8,
+      "eval_tps": 135.1,
+      "idle_before_mib": 652,
+      "peak_vram_mib": 1193,
+      "vram_delta_mib": 541,
+      "idle_after_mib": 632,
+      "released_cleanly": true,
+      "peak_temp_c": 61,
+      "coherent_output": true
+    },
+    {
+      "ctx": 4096,
+      "kv_type": "q8_0",
+      "exit_code": 0,
+      "wall_seconds": 2.516,
+      "prompt_eval_tps": 1154.3,
+      "eval_tps": 130.8,
+      "idle_before_mib": 632,
+      "peak_vram_mib": 1177,
+      "vram_delta_mib": 545,
+      "idle_after_mib": 632,
+      "released_cleanly": true,
+      "peak_temp_c": 61,
+      "coherent_output": true
+    }
+  ],
+  "kv_savings_summary": {
+    "512": {
+      "f16_delta_mib": 515,
+      "q8_0_delta_mib": 519,
+      "q8_0_saved_mib": -4
+    },
+    "2048": {
+      "f16_delta_mib": 535,
+      "q8_0_delta_mib": 531,
+      "q8_0_saved_mib": 4
+    },
+    "4096": {
+      "f16_delta_mib": 541,
+      "q8_0_delta_mib": 545,
+      "q8_0_saved_mib": -4
+    }
+  },
+  "checks": {
+    "zero_oom_all_points": true,
+    "all_coherent": true,
+    "all_released_cleanly": true,
+    "q8_0_saves_vram_at_4k": true,
+    "note": "nvidia-smi idle drifted ~20 MiB between runs, so exact llama.cpp CUDA0 KV buffer sizes were also measured directly (last match after dry-fit pass)."
+  },
+  "exact_llama_cpp_buffers": [
+    {
+      "ctx": 512,
+      "kv_type": "f16",
+      "exit_code": 0,
+      "model_buffer_mib": 373.73,
+      "kv_buffer_mib": 6.0,
+      "compute_buffer_mib": 24.76
+    },
+    {
+      "ctx": 512,
+      "kv_type": "q8_0",
+      "exit_code": 0,
+      "model_buffer_mib": 373.73,
+      "kv_buffer_mib": 3.21,
+      "compute_buffer_mib": 24.77
+    },
+    {
+      "ctx": 512,
+      "kv_type": "q4_0",
+      "exit_code": 0,
+      "model_buffer_mib": 373.73,
+      "kv_buffer_mib": 1.7,
+      "compute_buffer_mib": 24.77
+    },
+    {
+      "ctx": 2048,
+      "kv_type": "f16",
+      "exit_code": 0,
+      "model_buffer_mib": 373.73,
+      "kv_buffer_mib": 24.0,
+      "compute_buffer_mib": 26.26
+    },
+    {
+      "ctx": 2048,
+      "kv_type": "q8_0",
+      "exit_code": 0,
+      "model_buffer_mib": 373.73,
+      "kv_buffer_mib": 12.77,
+      "compute_buffer_mib": 26.27
+    },
+    {
+      "ctx": 2048,
+      "kv_type": "q4_0",
+      "exit_code": 0,
+      "model_buffer_mib": 373.73,
+      "kv_buffer_mib": 6.76,
+      "compute_buffer_mib": 26.27
+    },
+    {
+      "ctx": 4096,
+      "kv_type": "f16",
+      "exit_code": 0,
+      "model_buffer_mib": 373.73,
+      "kv_buffer_mib": 48.0,
+      "compute_buffer_mib": 28.26
+    },
+    {
+      "ctx": 4096,
+      "kv_type": "q8_0",
+      "exit_code": 0,
+      "model_buffer_mib": 373.73,
+      "kv_buffer_mib": 25.52,
+      "compute_buffer_mib": 28.26
+    },
+    {
+      "ctx": 4096,
+      "kv_type": "q4_0",
+      "exit_code": 0,
+      "model_buffer_mib": 373.73,
+      "kv_buffer_mib": 13.51,
+      "compute_buffer_mib": 28.26
+    }
+  ],
+  "exact_4k_kv_reduction": {
+    "f16_mib": 48.0,
+    "q8_0_mib": 25.52,
+    "q4_0_mib": 13.51,
+    "q8_0_saved_mib": 22.48,
+    "q8_0_saved_pct": 46.8,
+    "q4_0_saved_mib": 34.49,
+    "q4_0_saved_pct": 71.9
+  }
+}
