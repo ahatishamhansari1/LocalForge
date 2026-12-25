@@ -1,0 +1,110 @@
+{
+  "step_id": "P1.5",
+  "timestamp_local": "2026-12-24T12:17:21.541491",
+  "title": "Golden coding prompts determinism & functional verification",
+  "verdict": "PASS",
+  "git_branch": "step/P1.5",
+  "model": "models/gguf/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+  "flags": "-ngl 99 -c 2048 -fa on -ctk q8_0 -ctv q8_0 --temp 0 --seed 42",
+  "cases": [
+    {
+      "id": "golden_fibonacci_code",
+      "category": "code_generation",
+      "prompt": "Write only a Python function fibonacci(n: int) -> list[int] that returns the first n Fibonacci numbers starting with 0, 1. Output only a ```python code block with no extra text.",
+      "run_1": {
+        "exit_code": 0,
+        "wall_seconds": 2.769,
+        "prompt_eval_tps": 1748.6,
+        "eval_tps": 131.9,
+        "idle_before_mib": 638,
+        "peak_vram_mib": 1170,
+        "idle_after_mib": 638,
+        "released_cleanly": true,
+        "peak_temp_c": 59,
+        "reply": "```python\ndef fibonacci(n: int) -> list[int]:\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    \n    fib_sequence = [0, 1]\n    for i in range(2, n):\n        next_fib = fib_sequence[-1] + fib_sequence[-2]\n        fib_sequence.append(next_fib)\n    \n    return fib_sequence\n```"
+      },
+      "run_2": {
+        "exit_code": 0,
+        "wall_seconds": 2.574,
+        "prompt_eval_tps": 1696.6,
+        "eval_tps": 130.6,
+        "idle_before_mib": 638,
+        "peak_vram_mib": 1170,
+        "idle_after_mib": 638,
+        "released_cleanly": true,
+        "peak_temp_c": 60,
+        "reply": "```python\ndef fibonacci(n: int) -> list[int]:\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    \n    fib_sequence = [0, 1]\n    for i in range(2, n):\n        next_fib = fib_sequence[-1] + fib_sequence[-2]\n        fib_sequence.append(next_fib)\n    \n    return fib_sequence\n```"
+      },
+      "deterministic_byte_match": true,
+      "functional_valid": true,
+      "validation_detail": "AST valid; fibonacci(0)==[], (1)==[0], (7)==[0,1,1,2,3,5,8]",
+      "case_passed": true
+    },
+    {
+      "id": "golden_bugfix_code",
+      "category": "code_bugfix",
+      "prompt": "Fix the ZeroDivisionError bug when nums is empty (return 0.0) in this Python function and output only a ```python code block:\n\ndef average(nums: list[float]) -> float:\n    return sum(nums) / len(nums)",
+      "run_1": {
+        "exit_code": 0,
+        "wall_seconds": 2.079,
+        "prompt_eval_tps": 1610.1,
+        "eval_tps": 128.7,
+        "idle_before_mib": 658,
+        "peak_vram_mib": 1154,
+        "idle_after_mib": 638,
+        "released_cleanly": true,
+        "peak_temp_c": 59,
+        "reply": "def average(nums: list[float]) -> float:\n    return sum(nums) / len(nums)\n```python\ndef average(nums: list[float]) -> float:\n    if not nums:\n        return 0.0\n    return sum(nums) / len(nums)\n```"
+      },
+      "run_2": {
+        "exit_code": 0,
+        "wall_seconds": 2.124,
+        "prompt_eval_tps": 1292.4,
+        "eval_tps": 121.1,
+        "idle_before_mib": 638,
+        "peak_vram_mib": 1170,
+        "idle_after_mib": 658,
+        "released_cleanly": true,
+        "peak_temp_c": 58,
+        "reply": "def average(nums: list[float]) -> float:\n    return sum(nums) / len(nums)\n```python\ndef average(nums: list[float]) -> float:\n    if not nums:\n        return 0.0\n    return sum(nums) / len(nums)\n```"
+      },
+      "deterministic_byte_match": true,
+      "functional_valid": true,
+      "validation_detail": "AST valid; average([])==0.0 (ZeroDivisionError fixed), average([2,4,6])==4.0",
+      "case_passed": true
+    },
+    {
+      "id": "golden_json_tool",
+      "category": "structured_json",
+      "prompt": "Return ONLY a single valid JSON object (no markdown, no explanation) with keys \"language\", \"function_name\", and \"time_complexity\" describing a Python binary_search function.",
+      "run_1": {
+        "exit_code": 0,
+        "wall_seconds": 2.267,
+        "prompt_eval_tps": 1429.3,
+        "eval_tps": 126.0,
+        "idle_before_mib": 638,
+        "peak_vram_mib": 1149,
+        "idle_after_mib": 638,
+        "released_cleanly": true,
+        "peak_temp_c": 60,
+        "reply": "```json\n{\n  \"language\": \"Python\",\n  \"function_name\": \"binary_search\",\n  \"time_complexity\": \"O(log n)\"\n}\n```"
+      },
+      "run_2": {
+        "exit_code": 0,
+        "wall_seconds": 2.031,
+        "prompt_eval_tps": 1441.4,
+        "eval_tps": 128.1,
+        "idle_before_mib": 638,
+        "peak_vram_mib": 1170,
+        "idle_after_mib": 658,
+        "released_cleanly": true,
+        "peak_temp_c": 60,
+        "reply": "```json\n{\n  \"language\": \"Python\",\n  \"function_name\": \"binary_search\",\n  \"time_complexity\": \"O(log n)\"\n}\n```"
+      },
+      "deterministic_byte_match": true,
+      "functional_valid": true,
+      "validation_detail": "Valid JSON keys & semantics: {'language': 'Python', 'function_name': 'binary_search', 'time_complexity': 'O(log n)'}",
+      "case_passed": true
+    }
+  ]
+}
