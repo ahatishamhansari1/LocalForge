@@ -1,0 +1,33 @@
+{
+  "step_id": "P2.1",
+  "timestamp_local": "2026-12-26T00:45:51.640871",
+  "title": "Define strict Pydantic schema for models/manifest.json",
+  "verdict": "PASS",
+  "git_branch": "step/P2.1",
+  "checks": {
+    "pytest_manifest": {
+      "cmd": "venv-core/bin/python -m pytest tests/test_manifest.py -q",
+      "exit_code": 0,
+      "stdout": "...........................                                              [100%]\n27 passed in 0.25s",
+      "stderr": ""
+    },
+    "make_test": {
+      "cmd": "make test",
+      "exit_code": 0,
+      "stdout": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 venv-core/bin/python -m pytest tests -q\n..........................................................s              [100%]\n58 passed, 1 skipped in 0.40s",
+      "stderr": ""
+    },
+    "make_lint": {
+      "cmd": "make lint",
+      "exit_code": 0,
+      "stdout": "venv-core/bin/ruff check src tests scripts\nAll checks passed!",
+      "stderr": ""
+    },
+    "make_vram": {
+      "cmd": "make vram",
+      "exit_code": 0,
+      "stdout": "nvidia-smi --query-gpu=name,memory.used,memory.free,memory.total,temperature.gpu,utilization.gpu --format=csv\nname, memory.used [MiB], memory.free [MiB], memory.total [MiB], temperature.gpu, utilization.gpu [%]\nNVIDIA GeForce RTX 2050, 102 MiB, 3670 MiB, 4096 MiB, 47, 0 %",
+      "stderr": ""
+    }
+  }
+}
